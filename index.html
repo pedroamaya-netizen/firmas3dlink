@@ -71,22 +71,23 @@ function firma() {
   const texto = id => valor(id) || (sinDatos ? $(id).placeholder : '');
   const dato = id => esc(valor(id) || $(id).placeholder);
   const fuente = "font-family:Exo,Arial,Helvetica,sans-serif;";
-  const linea = (html, estilo, ajuste = 'nowrap') => `<tr><td height="46" style="height:46px;line-height:20px;vertical-align:middle;white-space:${ajuste};${fuente}${estilo}">${html}</td></tr>`;
-  const icono = n => `<img src="${src(n)}" width="17" height="17" alt="" style="vertical-align:-3px;margin-right:10px;border:0">`;
-  const tels = dato('tel') + (texto('ext') ? ` · Ext. ${esc(texto('ext'))}` : '');
-  const movil = valor('movil') ? ` · ${dato('movil')}` : '';
-  const dos = (texto('ext') && valor('movil')) ? 'font-size:13px' : 'font-size:17px';
-  return `<table cellpadding="0" cellspacing="0" border="0" width="700" style="width:700px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;border-collapse:separate">
-<tr><td width="346" style="width:346px;min-width:346px;padding:36px 0 0;vertical-align:middle;line-height:0"><img src="${src('logo-3dlink.gif')}" width="282" height="102" alt="3D Link" style="display:block;border:0;margin-left:27px"></td>
-<td width="3" style="padding:36px 0 0;vertical-align:middle;line-height:0"><img src="${src('linea.png')}" width="3" height="186" alt="" style="display:block"></td>
-<td width="307" style="width:307px;padding:36px 16px 0 27px;vertical-align:top"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
-${linea(dato('nombre'), 'font-size:24px;line-height:26px;font-weight:bold;color:#121516', 'normal')}
-${linea(dato('cargo'), `font-size:16px;font-weight:bold;color:${TEAL}`, 'normal')}
-${linea(icono('tel.png') + tels + movil, dos + ';color:#3f4850')}
-${linea(icono('correo.png') + `<a href="mailto:${dato('correo')}" style="color:#3f4850;text-decoration:none">${dato('correo')}</a>`, 'font-size:17px;color:#3f4850')}
-${linea(icono('web.png') + `<a href="https://${WEB}" style="color:${TEAL};text-decoration:none">${WEB}</a>`, `font-size:17px;font-weight:bold;color:${TEAL}`)}
+  const linea = (html, alto, estilo) => `<tr><td height="${alto}" style="height:${alto}px;vertical-align:middle;${fuente}${estilo}">${html}</td></tr>`;
+  const icono = n => `<img src="${src(n)}" width="11" height="11" alt="" style="vertical-align:-2px;margin-right:7px;border:0">`;
+  const contacto = 'font-size:11px;line-height:14px;white-space:nowrap;color:#3f4850';
+  const tels = dato('tel') + (texto('ext') ? ` · Ext. ${esc(texto('ext'))}` : '') + (valor('movil') ? ` · ${dato('movil')}` : '');
+  const chico = texto('ext') && valor('movil') ? ';font-size:9px' : '';
+  return `<table cellpadding="0" cellspacing="0" border="0" width="450" style="width:450px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;border-collapse:separate">
+<tr><td width="194" style="width:194px;min-width:194px;padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('logo-450.gif')}" width="164" height="61" alt="3D Link" style="display:block;border:0;margin-left:15px"></td>
+<td width="2" style="padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('linea.png')}" width="2" height="123" alt="" style="display:block"></td>
+<td width="254" style="width:254px;padding:40px 8px 0 20px;vertical-align:top"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse">
+${linea(dato('nombre'), 20, 'font-size:15.5px;line-height:18px;font-weight:bold;color:#121516')}
+${linea(dato('cargo'), 20, `font-size:${dato('cargo').length > 36 ? 9.5 : 11}px;line-height:13px;font-weight:bold;color:${TEAL}`)}
+<tr><td height="12" style="height:12px;font-size:0;line-height:0"><div style="border-top:1px solid #e2e8f0">&nbsp;</div></td></tr>
+${linea(icono('tel.png') + tels, 25, contacto + chico)}
+${linea(icono('correo.png') + `<a href="mailto:${dato('correo')}" style="color:#3f4850;text-decoration:none">${dato('correo')}</a>`, 25, contacto)}
+${linea(icono('web.png') + `<a href="https://${WEB}" style="color:${TEAL};text-decoration:none">${WEB}</a>`, 25, contacto + ';font-weight:bold')}
 </table></td></tr>
-<tr><td colspan="3" style="padding:4px 0 15px 29px;line-height:0"><img src="${src('barra.png')}" width="640" height="15" alt="" style="display:block"></td></tr>
+<tr><td colspan="3" style="padding:10px 0 11px 19px;line-height:0"><img src="${src('barra.png')}" width="412" height="10" alt="" style="display:block"></td></tr>
 </table>`;
 }
 
