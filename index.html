@@ -120,7 +120,7 @@ function firma() {
   const tels = dato('tel') + (valor('ext') ? ` · Ext. ${esc(valor('ext'))}` : '') + (valor('movil') ? (valor('ext') ? `<br><span style="padding-left:18px">${dato('movil')}</span>` : ` · ${dato('movil')}`) : '');
   const chico = !valor('movil') ? '' : valor('ext') ? ';font-size:10px;line-height:12px' : ';font-size:10px';
   const largo = dato('correo').length > 38 ? ';font-size:9px' : dato('correo').length > 32 ? ';font-size:10px' : '';
-  return `<table cellpadding="0" cellspacing="0" border="0" width="450" style="width:450px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;border-collapse:separate">
+  return `<table cellpadding="0" cellspacing="0" border="0" width="450" style="width:450px;background:#ffffff;border:0;border-collapse:separate">
 <tr><td width="194" style="width:194px;min-width:194px;padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('logo-trazo.gif')}" width="164" height="61" alt="3D Link" style="display:block;border:0;margin-left:15px"></td>
 <td width="2" style="padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('linea.png')}" width="2" height="123" alt="" style="display:block"></td>
 <td width="254" style="width:254px;padding:40px 20px 0 20px;vertical-align:top"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse">
