@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;700&display=swap" rel="stylesheet">
 <style>
   body{margin:0;padding:24px;background:#e2e8f0;font-family:Exo,Arial,sans-serif;color:#1f2933}
-  main{max-width:1100px;margin:auto;display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
-  h1{max-width:1100px;margin:0 auto 16px;font-size:22px}
+  main{max-width:1140px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+  h1{max-width:1140px;margin:0 auto 16px;font-size:22px}
   section,fieldset{background:#fff;border:0;border-radius:10px;padding:18px;margin:0 0 16px}
   label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
   input{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px;border:1px solid #cbd2d9;border-radius:6px;font:inherit;font-weight:400}
@@ -19,7 +19,7 @@
   #vista{overflow-x:auto}
   #estado{font-weight:700;font-size:14px}
   #estado:not(:empty){background:#fff4ce;border:1px solid #e0a800;border-radius:6px;padding:10px 12px}
-  @media(max-width:900px){main{grid-template-columns:1fr}}
+  @media(max-width:1100px){main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -27,7 +27,6 @@
 <main>
   <div>
     <section id="datos">
-      <label>Modelo<select id="modelo" style="display:block;width:100%;margin-top:4px;padding:8px;font:inherit"><option value="claro">Fondo claro</option><option value="oscuro">Fondo oscuro</option></select></label>
       <label>Nombre y apellido<input id="nombre" placeholder="María Fernanda López"></label>
       <label>Cargo<input id="cargo" placeholder="Coordinadora de Gestión de Talento Humano"></label>
       <label>Teléfono<input id="tel" placeholder="+58 (424) 286.5302"></label>
@@ -50,8 +49,6 @@
 const $ = id => document.getElementById(id);
 const TEAL = '#00b3a4';
 
-const PANEL = { claro: '#f4f7f9', oscuro: '#121516' };
-
 const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const valor = id => $(id).value.trim();
 const WEB = 'www.3dlinkweb.com';
@@ -69,27 +66,27 @@ function formatear(t) {
 const FORMATO = /^\+\d{1,3} \(\d{3}\) \d{3}\.\d{4}$/;
 
 function firma() {
-  const m = valor('modelo'), b = BASE;
-  const gif = esc(b + 'logo-' + m + '.gif');
-  const src = n => esc(b + n);
+  const src = n => esc(BASE + n);
   const sinDatos = !valor('nombre');
   const texto = id => valor(id) || (sinDatos ? $(id).placeholder : '');
   const dato = id => esc(valor(id) || $(id).placeholder);
   const fuente = "font-family:Exo,Arial,Helvetica,sans-serif;";
-  const fila = (ico, html) => `<tr><td width="21" style="padding:2px 0;vertical-align:middle"><img src="${src(ico)}" width="13" height="13" alt="" style="display:block"></td><td style="padding:2px 0;${fuente}font-size:11.5px;line-height:15px;color:#5a6570;white-space:nowrap">${html}</td></tr>`;
-  const tels = dato('tel') + (texto('ext') ? ` &nbsp;·&nbsp; Ext. ${esc(texto('ext'))}` : '') + (valor('movil') || sinDatos ? ` &nbsp;·&nbsp; Móvil: ${dato('movil')}` : '');
-  const web = WEB;
-  const nombre = `<div style="${fuente}font-size:18px;line-height:24px;font-weight:bold;color:#121516">${dato('nombre')}</div><div style="${fuente}font-size:12.5px;line-height:17px;font-weight:bold;color:${TEAL};padding-top:2px">${dato('cargo')}</div>`;
-  const contactos = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
-${fila('tel.png', tels)}
-${fila('correo.png', `<a href="mailto:${dato('correo')}" style="color:#5a6570;text-decoration:none">${dato('correo')}</a>`)}
-${fila('web.png', `<a href="https://${esc(web.replace(/^https?:\/\//, ''))}" style="color:${TEAL};text-decoration:none;font-weight:bold">${esc(web)}</a>`)}
-</table>`;
-  return `<table cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;border-collapse:separate;overflow:hidden">
-<tr><td width="190" rowspan="2" bgcolor="${PANEL[m]}" style="background:${PANEL[m]};line-height:0;border-radius:11px 0 0 11px"><img src="${gif}" width="190" height="190" alt="3D Link" style="display:block;border:0;border-radius:11px 0 0 11px"></td>
-<td style="vertical-align:top;padding:22px 24px 0 26px;height:162px">${nombre}
-<div style="border-top:1px solid #e2e8f0;margin:11px 0 6px;font-size:0;line-height:0">&nbsp;</div>${contactos}</td></tr>
-<tr><td style="vertical-align:bottom;line-height:0"><img src="${src('barra.png')}" width="410" height="6" alt="" style="display:block"></td></tr>
+  const linea = (html, estilo, ajuste = 'nowrap') => `<tr><td height="46" style="height:46px;line-height:20px;vertical-align:middle;white-space:${ajuste};${fuente}${estilo}">${html}</td></tr>`;
+  const icono = n => `<img src="${src(n)}" width="17" height="17" alt="" style="vertical-align:-3px;margin-right:10px;border:0">`;
+  const tels = dato('tel') + (texto('ext') ? ` · Ext. ${esc(texto('ext'))}` : '');
+  const movil = valor('movil') ? ` · ${dato('movil')}` : '';
+  const dos = (texto('ext') && valor('movil')) ? 'font-size:13px' : 'font-size:17px';
+  return `<table cellpadding="0" cellspacing="0" border="0" width="700" style="width:700px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;border-collapse:separate">
+<tr><td width="346" style="width:346px;min-width:346px;padding:36px 0 0;vertical-align:middle;line-height:0"><img src="${src('logo-3dlink.gif')}" width="282" height="102" alt="3D Link" style="display:block;border:0;margin-left:27px"></td>
+<td width="3" style="padding:36px 0 0;vertical-align:middle;line-height:0"><img src="${src('linea.png')}" width="3" height="186" alt="" style="display:block"></td>
+<td width="307" style="width:307px;padding:36px 16px 0 27px;vertical-align:top"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
+${linea(dato('nombre'), 'font-size:24px;line-height:26px;font-weight:bold;color:#121516', 'normal')}
+${linea(dato('cargo'), `font-size:16px;font-weight:bold;color:${TEAL}`, 'normal')}
+${linea(icono('tel.png') + tels + movil, dos + ';color:#3f4850')}
+${linea(icono('correo.png') + `<a href="mailto:${dato('correo')}" style="color:#3f4850;text-decoration:none">${dato('correo')}</a>`, 'font-size:17px;color:#3f4850')}
+${linea(icono('web.png') + `<a href="https://${WEB}" style="color:${TEAL};text-decoration:none">${WEB}</a>`, `font-size:17px;font-weight:bold;color:${TEAL}`)}
+</table></td></tr>
+<tr><td colspan="3" style="padding:4px 0 15px 29px;line-height:0"><img src="${src('barra.png')}" width="640" height="15" alt="" style="display:block"></td></tr>
 </table>`;
 }
 
@@ -120,7 +117,7 @@ $('copiar').onclick = () => {
 
 $('limpiar').onclick = () => { document.querySelectorAll('#datos input').forEach(i => i.value = ''); pintar(); };
 
-document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', pintar));
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', pintar));
 pintar();
 </script>
 </body>
