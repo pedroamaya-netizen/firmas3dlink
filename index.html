@@ -2,53 +2,96 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Generador de firmas 3D Link</title>
 <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;padding:24px;background:#e2e8f0;font-family:Exo,Arial,sans-serif;color:#1f2933}
-  main{max-width:1140px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
-  h1{max-width:1140px;margin:0 auto 16px;font-size:22px}
-  section,fieldset{background:#fff;border:0;border-radius:10px;padding:18px;margin:0 0 16px}
-  label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
-  input{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px;border:1px solid #cbd2d9;border-radius:6px;font:inherit;font-weight:400}
-  button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:11px 18px;cursor:pointer;background:#00a79a;color:#fff}
-  button.sec{background:#e4e7eb;color:#1f2933}
-  summary{cursor:pointer;font-weight:700}
-  p{font-size:13px;line-height:1.5}
-  #vista{overflow-x:auto}
-  #estado{font-weight:700;font-size:14px}
-  #estado:not(:empty){background:#fff4ce;border:1px solid #e0a800;border-radius:6px;padding:10px 12px}
-  @media(max-width:1100px){main{grid-template-columns:1fr}}
+:root{--fondo:#f5f5f7;--tarjeta:#fff;--tinta:#1d1d1f;--suave:#6e6e73;--borde:#d2d2d7;--acento:#007d73;--campo:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:2;background:rgba(245,245,247,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+header div,main{max-width:1100px;margin:auto;padding-left:24px;padding-right:24px}
+header div{padding-top:16px;padding-bottom:14px}
+h1{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--suave);font-size:14px}
+main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start;padding-top:8px;padding-bottom:40px}
+.tarjeta{background:var(--tarjeta);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+.derecha{display:grid;gap:20px;min-width:0}
+h2{margin:0 0 14px;font-size:17px;letter-spacing:-.01em}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--suave)}
+.medio{grid-column:auto}
+input{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--campo);color:var(--tinta);font:15px system-ui,sans-serif;transition:border-color .15s,box-shadow .15s}
+input:focus{outline:0;border-color:var(--acento);box-shadow:0 0 0 4px rgba(0,125,115,.16)}
+input::placeholder{color:#a1a1a6}
+button{font:600 14px system-ui,sans-serif;border:0;border-radius:980px;padding:10px 18px;cursor:pointer;background:#e8e8ed;color:var(--tinta);transition:transform .1s ease-out,filter .15s}
+button:hover{filter:brightness(.96)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid rgba(0,125,115,.45);outline-offset:2px}
+button.principal{background:var(--acento);color:#fff}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lienzo{overflow-x:auto;background:var(--fondo);border-radius:12px;padding:20px}
+#vista{width:max-content;margin:auto;color:#1f2933}
+#estado{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#fff4ce;font-size:14px}
+#estado.bien{background:#e3f5ea}
+#estado:empty{display:none}
+#lista{list-style:none;margin:0;padding:0}
+#lista li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ececf0}
+#lista li.activa{background:rgba(0,125,115,.07);margin:0 -10px;padding:12px 10px;border-radius:10px;border-top-color:transparent}
+.quien{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.quien small{display:block;color:var(--suave)}
+#lista button{padding:7px 14px;font-size:13px}
+button.borrar{color:#c4251c;background:transparent}
+.vacio{color:var(--suave);margin:0}
+#buscar{margin:0 0 8px}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:980px;background:rgba(29,29,31,.92);color:#fff;font-size:14px;max-width:calc(100% - 32px);z-index:3}
+#aviso[hidden]{display:none}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){header{background:var(--fondo);backdrop-filter:none}}
 </style>
 </head>
 <body>
-<h1>Generador de firmas 3D Link</h1>
+<header><div><h1>Firmas de correo 3D Link</h1><p>Llena los datos, copia la firma y pégala en Gmail.</p></div></header>
 <main>
-  <div>
-    <section id="datos">
-      <label>Nombre y apellido<input id="nombre" placeholder="María Fernanda López"></label>
-      <label>Cargo<input id="cargo" placeholder="Coordinadora de Gestión de Talento Humano"></label>
-      <label>Teléfono<input id="tel" placeholder="+58 (424) 286.5302"></label>
-      <label>Extensión (opcional)<input id="ext" placeholder="104"></label>
-      <label>Móvil (opcional)<input id="movil" placeholder="+58 (414) 555.0122"></label>
-      <label>Correo<input id="correo" type="email" placeholder="maria.lopez@3dlinkweb.com"></label>
-      <button class="sec" id="limpiar">Limpiar datos</button>
-    </section>
-  </div>
-  <div>
-    <section>
-      <div id="vista"></div>
-      <p><button id="copiar">Copiar firma</button></p>
+  <section class="tarjeta" id="datos">
+    <h2 id="titulo">Nueva firma</h2>
+    <div class="campos">
+      <label class="campo "><span>Nombre y apellido</span><input id="nombre" placeholder="María Fernanda López" autocomplete="off"></label>
+      <label class="campo "><span>Cargo</span><input id="cargo" placeholder="Coordinadora de Talento Humano" autocomplete="off"></label>
+      <label class="campo "><span>Teléfono</span><input id="tel" placeholder="+58 (424) 286.5302" autocomplete="off"></label>
+      <label class="campo medio"><span>Extensión</span><input id="ext" placeholder="Opcional" autocomplete="off"></label>
+      <label class="campo medio"><span>Móvil</span><input id="movil" placeholder="Opcional" autocomplete="off"></label>
+      <label class="campo "><span>Correo</span><input id="correo" placeholder="maria.lopez@3dlinkweb.com" autocomplete="off" type="email"></label>
+    </div>
+    <div class="acciones">
+      <button id="guardar">Guardar</button>
+      <button id="limpiar">Nueva firma</button>
+    </div>
+  </section>
+  <div class="derecha">
+    <section class="tarjeta">
+      <h2>Vista previa</h2>
+      <div class="lienzo"><div id="vista"></div></div>
+      <div class="acciones"><button class="principal" id="copiar">Copiar firma</button></div>
       <p id="estado" role="status"></p>
+    </section>
+    <section class="tarjeta">
+      <h2>Historial</h2>
+      <input id="buscar" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar en el historial">
+      <ul id="lista"></ul>
+      <p class="vacio">El historial se guarda solo en este navegador y en esta computadora.</p>
     </section>
   </div>
 </main>
+<div id="aviso" hidden role="status"><span></span><button>Deshacer</button></div>
 
 <script>
 const $ = id => document.getElementById(id);
 const TEAL = '#00b3a4';
-
+const CAMPOS = ['nombre', 'cargo', 'tel', 'ext', 'movil', 'correo'];
 const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const valor = id => $(id).value.trim();
 const WEB = 'www.3dlinkweb.com';
@@ -74,10 +117,10 @@ function firma() {
   const linea = (html, alto, estilo) => `<tr><td height="${alto}" style="height:${alto}px;vertical-align:middle;${fuente}${estilo}">${html}</td></tr>`;
   const icono = n => `<img src="${src(n)}" width="11" height="11" alt="" style="vertical-align:-2px;margin-right:7px;border:0">`;
   const contacto = 'font-size:11px;line-height:14px;white-space:nowrap;color:#3f4850';
-  const tels = dato('tel') + (texto('ext') ? ` · Ext. ${esc(texto('ext'))}` : '') + (valor('movil') ? ` · ${dato('movil')}` : '');
-  const chico = texto('ext') && valor('movil') ? ';font-size:9px' : '';
+  const tels = dato('tel') + (valor('ext') ? ` · Ext. ${esc(valor('ext'))}` : '') + (valor('movil') ? ` · ${dato('movil')}` : '');
+  const chico = valor('ext') && valor('movil') ? ';font-size:9px' : '';
   return `<table cellpadding="0" cellspacing="0" border="0" width="450" style="width:450px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;border-collapse:separate">
-<tr><td width="194" style="width:194px;min-width:194px;padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('logo-450.gif')}" width="164" height="61" alt="3D Link" style="display:block;border:0;margin-left:15px"></td>
+<tr><td width="194" style="width:194px;min-width:194px;padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('logo-trazo.gif')}" width="164" height="61" alt="3D Link" style="display:block;border:0;margin-left:15px"></td>
 <td width="2" style="padding:40px 0 0;vertical-align:middle;line-height:0"><img src="${src('linea.png')}" width="2" height="123" alt="" style="display:block"></td>
 <td width="254" style="width:254px;padding:40px 8px 0 20px;vertical-align:top"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse">
 ${linea(dato('nombre'), 20, 'font-size:15.5px;line-height:18px;font-weight:bold;color:#121516')}
@@ -91,17 +134,69 @@ ${linea(icono('web.png') + `<a href="https://${WEB}" style="color:${TEAL};text-d
 </table>`;
 }
 
-function pintar() {
+// ---------- historial ----------
+const CLAVE = 'firmas-historial';
+let historial = [];
+try { historial = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) {}
+let actual = null;   // id de la firma que se está editando
+let borrada = null, reloj;
+
+function persistir() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(historial)); return true; } catch (e) { return false; }
+}
+function decir(texto, bien) { $('estado').textContent = texto; $('estado').className = bien ? 'bien' : ''; }
+
+function pintarVista() {
   $('vista').innerHTML = firma();
-  $('estado').textContent = '';
+  $('titulo').textContent = actual ? 'Editando firma' : 'Nueva firma';
+  $('guardar').textContent = actual ? 'Guardar cambios' : 'Guardar';
 }
 
-$('copiar').onclick = () => {
+function pintarLista() {
+  const q = valor('buscar').toLowerCase();
+  const filas = historial.filter(f => (f.nombre + ' ' + f.correo).toLowerCase().includes(q));
+  $('buscar').hidden = historial.length < 4 && !q;
+  $('lista').innerHTML = filas.map(f => `<li data-id="${esc(f.id)}" class="${f.id === actual ? 'activa' : ''}">
+    <span class="quien"><b>${esc(f.nombre)}</b><small>${esc(f.cargo)} · ${esc(f.correo)} · ${new Date(f.fecha).toLocaleDateString('es')}</small></span>
+    <button data-accion="editar">Editar</button>
+    <button data-accion="borrar" class="borrar">Eliminar</button></li>`).join('')
+    || `<li class="vacio">${q ? 'No hay resultados.' : 'Todavía no hay firmas guardadas.'}</li>`;
+}
+
+function validar() {
+  CAMPOS.slice(2, 5).filter(id => id !== 'ext').forEach(id => { $(id).value = formatear(valor(id)); });
   const faltan = ['nombre', 'cargo', 'tel', 'correo'].filter(id => !valor(id));
-  const malos = ['tel', 'movil'].filter(id => valor(id) && !FORMATO.test(valor(id)));
-  if (!faltan.length && malos.length) { $('estado').textContent = 'Revisa el teléfono: debe quedar como +58 (424) 286.5302'; return; }
-  if (faltan.length) { $('estado').textContent = 'Faltan datos: ' + faltan.map(id => $(id).parentNode.textContent.trim()).join(', '); return; }
-  if (!BASE) { $('estado').textContent = 'Para copiar la firma, abre el generador desde la página publicada (la dirección de Vercel), no desde un archivo de la computadora.'; return; }
+  if (faltan.length) { decir('Faltan datos: ' + faltan.map(id => $(id).previousElementSibling.textContent).join(', ')); $(faltan[0]).focus(); return false; }
+  if (['tel', 'movil'].some(id => valor(id) && !FORMATO.test(valor(id)))) { decir('Revisa el teléfono: debe quedar como +58 (424) 286.5302'); return false; }
+  return true;
+}
+
+function guardar() {
+  const datos = Object.fromEntries(CAMPOS.map(id => [id, valor(id)]));
+  // si ya existe una firma con ese correo, se actualiza en vez de duplicarla
+  const previa = historial.find(f => f.id === actual) || historial.find(f => f.correo.toLowerCase() === datos.correo.toLowerCase());
+  actual = previa ? previa.id : Date.now().toString(36);
+  historial = [{ id: actual, fecha: Date.now(), ...datos }, ...historial.filter(f => f.id !== actual)];
+  const ok = persistir();
+  pintarVista(); pintarLista();
+  return ok;
+}
+
+function cargar(f) {
+  CAMPOS.forEach(id => { $(id).value = f ? f[id] || '' : ''; });
+  actual = f ? f.id : null;
+  decir('');
+  pintarVista(); pintarLista();
+}
+
+$('guardar').onclick = () => {
+  if (!validar()) return;
+  guardar() ? decir('Firma guardada en el historial.', true) : decir('El navegador no permitió guardar el historial.');
+};
+
+$('copiar').onclick = () => {
+  if (!validar()) return;
+  if (!BASE) { decir('Para copiar la firma, abre el generador desde la página publicada (la dirección de Vercel).'); return; }
   const html = firma();
   const alCopiar = e => {
     e.clipboardData.setData('text/html', html);
@@ -111,15 +206,39 @@ $('copiar').onclick = () => {
   document.addEventListener('copy', alCopiar);
   const ok = document.execCommand('copy');
   document.removeEventListener('copy', alCopiar);
-  $('estado').textContent = ok ? 'Firma copiada. Pégala en la configuración de firma del correo (Ctrl+V).' : 'No se pudo copiar. Selecciona la vista previa y usa Ctrl+C.';
+  if (!ok) { decir('No se pudo copiar. Selecciona la vista previa y usa Ctrl+C.'); return; }
+  guardar();
+  decir('Firma copiada. Pégala en Gmail con Ctrl+V.', true);
 };
 
-['tel', 'movil'].forEach(id => $(id).addEventListener('change', () => { $(id).value = formatear(valor(id)); pintar(); }));
+$('limpiar').onclick = () => { cargar(null); $('nombre').focus(); };
 
-$('limpiar').onclick = () => { document.querySelectorAll('#datos input').forEach(i => i.value = ''); pintar(); };
+$('lista').onclick = e => {
+  const boton = e.target.closest('button');
+  if (!boton) return;
+  const id = boton.closest('li').dataset.id;
+  const i = historial.findIndex(f => f.id === id);
+  if (boton.dataset.accion === 'editar') { cargar(historial[i]); $('datos').scrollIntoView({ block: 'nearest' }); $('nombre').focus({ preventScroll: true }); return; }
+  borrada = { f: historial[i], i, editando: id === actual };
+  historial.splice(i, 1); persistir();
+  if (borrada.editando) actual = null;
+  pintarVista(); pintarLista();
+  $('aviso').querySelector('span').textContent = 'Eliminaste la firma de ' + borrada.f.nombre;
+  $('aviso').hidden = false;
+  clearTimeout(reloj); reloj = setTimeout(() => { $('aviso').hidden = true; }, 7000);
+};
 
-document.querySelectorAll('input').forEach(i => i.addEventListener('input', pintar));
-pintar();
+$('aviso').querySelector('button').onclick = () => {
+  historial.splice(borrada.i, 0, borrada.f); persistir();
+  if (borrada.editando) actual = borrada.f.id;
+  $('aviso').hidden = true;
+  pintarVista(); pintarLista();
+};
+
+CAMPOS.forEach(id => $(id).addEventListener('input', () => { decir(''); pintarVista(); }));
+['tel', 'movil'].forEach(id => $(id).addEventListener('change', () => { $(id).value = formatear(valor(id)); pintarVista(); }));
+$('buscar').addEventListener('input', pintarLista);
+pintarVista(); pintarLista();
 </script>
 </body>
 </html>
